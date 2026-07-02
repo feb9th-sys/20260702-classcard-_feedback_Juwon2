@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>박주원 - 오답 피드백</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    background: #f0f2f5;
+    color: #1f2937;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  .header {
+    background: #1a2744;
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .header .academy { font-size: 16px; opacity: 0.7; letter-spacing: 2px; margin-bottom: 14px; }
+  .header .student { font-size: 40px; font-weight: 800; letter-spacing: 1px; }
+  .header .student span { font-size: 22px; font-weight: 500; opacity: 0.85; margin-left: 8px; }
+  .header .date { font-size: 15px; opacity: 0.6; margin-top: 12px; }
+
+  .container { max-width: 760px; margin: 0 auto; padding: 0 18px 80px; }
+
+  .section-title {
+    font-size: 52px;
+    font-weight: 800;
+    color: #1a2744;
+    margin: 56px 0 8px;
+    letter-spacing: -1px;
+  }
+  .section-sub { font-size: 17px; color: #6b7280; margin-bottom: 28px; font-weight: 600; }
+
+  .card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(26,39,68,0.07);
+    padding: 30px 28px;
+    margin-bottom: 26px;
+  }
+  .q-badge {
+    display: inline-block;
+    background: #2f5fe0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .q-prompt { font-size: 19px; font-weight: 700; color: #1f2937; margin-bottom: 18px; }
+
+  .given-box {
+    background: #1a2744;
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.65;
+    margin-bottom: 22px;
+  }
+  .given-box .given-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+  .ul { text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+
+  .subbox {
+    background: #f7f8fa;
+    border: 1px solid #e6e8ec;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+  .subbox .subitem { padding: 6px 0; font-size: 15.5px; line-height: 1.6; }
+  .subbox .subitem .cir { font-weight: 700; color: #2f5fe0; margin-right: 6px; }
+  .blank { display: inline-block; min-width: 58px; text-align: center; background: #fff; color: #2f5fe0; font-weight: 700; border: 2px solid #2f5fe0; border-radius: 6px; padding: 2px 12px; margin: 0 4px; vertical-align: baseline; }
+  .inline-cir { font-weight: 700; color: #2f5fe0; margin: 0 2px; }
+
+  .choices { list-style: none; }
+  .choices li {
+    background: #f7f8fa;
+    border: 1px solid #e6e8ec;
+    border-radius: 10px;
+    padding: 13px 18px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .choices li .num {
+    display: inline-block;
+    width: 26px;
+    height: 26px;
+    line-height: 26px;
+    text-align: center;
+    background: #e3e7ee;
+    color: #4b5563;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    margin-right: 12px;
+  }
+  .choices li .pair { display: block; padding-left: 38px; }
+  .choices li .pair.top { border-left: 2px solid #d1d5db; padding-left: 12px; margin-left: 26px; }
+  .choices li .pair.bottom { border-left: 2px solid #d1d5db; padding-left: 12px; margin-left: 26px; margin-top: 2px; }
+
+  .hint {
+    background: #fff8e1;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-top: 22px;
+    font-size: 15.5px;
+    color: #5d4d20;
+    line-height: 1.75;
+  }
+  .hint .hint-label { font-weight: 800; display: block; margin-bottom: 6px; color: #8a6d1a; }
+  .hint .q { color: #1a2744; font-weight: 700; }
+
+  details {
+    margin-top: 14px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e6e8ec;
+  }
+  details summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a2744;
+    background: #f3f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary .chev { transition: transform 0.2s ease; font-size: 14px; opacity: 0.5; }
+  details[open] summary .chev { transform: rotate(180deg); }
+  details .body { padding: 20px; font-size: 15.5px; line-height: 1.8; }
+
+  .explain-block + .explain-block { margin-top: 16px; }
+  .explain-h { font-weight: 800; color: #1a2744; margin-bottom: 4px; }
+  .grp-list { list-style: none; margin: 10px 0 14px; }
+  .grp-list li { padding: 6px 0 6px 0; border-bottom: 1px dashed #e6e8ec; }
+  .grp-list li:last-child { border-bottom: none; }
+  .grp-list .tag { font-weight: 700; color: #2f5fe0; }
+
+  .ex {
+    background: #f7f8fa;
+    border-left: 3px solid #2f5fe0;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .ex .en { font-weight: 600; color: #1f2937; }
+  .ex .ko { color: #6b7280; font-size: 14.5px; margin-top: 3px; }
+  .quote { background: #eef2fd; color: #1a2744; font-weight: 700; padding: 1px 7px; border-radius: 5px; }
+
+  .why-box {
+    margin-top: 16px;
+    padding: 16px 18px;
+    background: #fdf1f1;
+    border: 1px solid #f3d3d3;
+    border-radius: 12px;
+  }
+  .why-box .why-title { font-weight: 800; color: #b23b3b; font-size: 14.5px; margin-bottom: 8px; }
+  .why-box .why-item { font-size: 14.5px; margin-bottom: 10px; line-height: 1.75; color: #4a4a4a; }
+  .why-box .why-item:last-child { margin-bottom: 0; }
+  .why-box .why-item b.sent { color: #1a2744; }
+  .why-box .cmp { margin: 8px 0; }
+  .why-box .cmp-line { padding: 4px 0 4px 14px; border-left: 3px solid #e8b4b4; font-weight: 700; color: #1a2744; }
+  .why-box .cmp-line + .cmp-line { margin-top: 3px; }
+
+  .answer-reveal { background: #e9f7ef; }
+  .answer-reveal summary { background: #d8f0e3; color: #1d7a47; }
+  .answer-reveal .body { font-size: 18px; font-weight: 700; color: #1d7a47; }
+  .answer-reveal .body .small { display: block; font-size: 15px; font-weight: 500; color: #2f7d54; margin-top: 4px; }
+
+  @media (max-width: 520px) {
+    .header .student { font-size: 32px; }
+    .section-title { font-size: 40px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="academy">정선생영어교실</div>
+    <div class="student">박주원 <span>오답 피드백</span></div>
+    <div class="date">2026.07.02</div>
+  </div>
+
+  <div class="container">
+
+    <h2 class="section-title">본 교재</h2>
+    <div class="section-sub">Ch.16 접속사</div>
+
+    <!-- ===== Q43 ===== -->
+    <div class="card">
+      <span class="q-badge">Q.43</span>
+      <div class="q-prompt">다음 중 주어진 문장의 밑줄 친 부분과 쓰임이 같은 것은?</div>
+      <div class="given-box">
+        <span class="given-label">주어진 문장</span>
+        Can you tell me <span class="ul">if</span> you go on a picnic?
+      </div>
+      <ul class="choices">
+        <li><span class="num">1</span>Please call me if you have any questions.</li>
+        <li><span class="num">2</span>I'll bring my camera if you want.</li>
+        <li><span class="num">3</span>Will you go to the concert if you are free?</li>
+        <li><span class="num">4</span>You'll get better if you go see a doctor.</li>
+        <li><span class="num">5</span>I don't know if he will come tomorrow.</li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        if는 두 가지로 쓰여요. 하나는 <b>"만약 ~라면"</b>이라는 조건을 나타내는 접속사, 다른 하나는 <b>"~인지 아닌지"</b>라는 뜻으로 동사의 목적어 역할을 하는 명사절 접속사예요. 주어진 문장에서 if가 이끄는 부분이 "tell me"의 목적어인지, 아니면 독립적인 조건을 나타내는지 살펴보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① if의 두 가지 쓰임</div>
+            <ul class="grp-list">
+              <li><span class="tag">조건 부사절</span> — "만약 ~라면" (문장 전체를 수식하는 별개의 절)</li>
+              <li><span class="tag">명사절(=whether)</span> — "~인지 아닌지" (동사의 목적어로 쓰이는 절)</li>
+            </ul>
+          </div>
+          <div class="explain-block">
+            <div class="explain-h">② 적용</div>
+            주어진 문장 "Can you tell me if you go on a picnic?"에서 if절은 <span class="quote">tell me</span>의 목적어 자리에 들어간 명사절이에요 (네가 소풍을 가는지 아닌지를 말해줄 수 있어?).
+            <ul class="grp-list">
+              <li><b>①②③④</b> — 모두 "만약 ~라면"이라는 조건을 나타내는 부사절 <b>(쓰임 다름)</b></li>
+              <li><b>⑤ I don't know if he will come tomorrow.</b> — know의 목적어로 쓰인 명사절 if (그가 내일 올지 안 올지를 모른다) <b>(쓰임 같음, O)</b></li>
+            </ul>
+          </div>
+          <div class="ex"><div class="ko">주어진 문장 해석: 소풍을 가는지 안 가는지를 나에게 말해줄 수 있니?</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item">
+              "Can you tell me if you go on a picnic?"을 해석하면 <b class="sent">"네가 소풍을 가는지 아닌지를 나에게 말해줄 수 있니?"</b>가 돼요.<br><br>
+              여기서 "가는지 아닌지<b>를</b>"처럼 목적어를 나타내는 조사 "~을/~를"로 해석이 되니까, 이 if절이 tell me의 목적어 내용이 되는 명사절이라는 걸 알 수 있어요.<br><br>
+              그런데 <b class="sent">②번 "I'll bring my camera if you want."</b>을 골랐다면, if가 똑같이 있으니 무조건 같은 쓰임이라고 생각했을 수 있어요. 하지만 이 문장을 해석하면 "네가 원한다면 카메라를 가져올게"가 되는데, "네가 원한다면"은 "~을/~를"이 아니라 "~하면"으로 해석돼요. 목적어 내용이 아니라 조건을 나타내는 것이므로, 이건 bring의 목적어 자리에 들어간 명사절이 아니라 독립된 조건 부사절이라, tell me의 목적어로 쓰인 if와는 쓰임이 달라요.
+            </div>
+            <div class="why-item">
+              "Can you tell me if you go on a picnic?"의 if절은 "가는지 아닌지<b>를</b>"처럼 "~을/~를"로 해석되는 tell me의 목적어 명사절이에요.<br><br>
+              그런데 <b class="sent">③번 "Will you go to the concert if you are free?"</b>을 골랐다면 마찬가지로 if가 있어서 같다고 판단했을 수 있어요. 하지만 이 문장을 해석하면 "네가 한가하다면 콘서트에 갈래?"가 되는데, "네가 한가하다면"은 "~을/~를"이 아니라 "~하면"으로 해석돼요. 목적어 내용이 아니라 조건을 나타내는 것이므로, 이것도 go의 목적어 자리에 들어간 명사절이 아니라 조건을 나타내는 부사절이라서 쓰임이 달라요.
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">⑤<span class="small">know의 목적어로 쓰인 명사절 if(~인지 아닌지)</span></div>
+      </details>
+    </div>
+
+    <!-- ===== Q44 ===== -->
+    <div class="card">
+      <span class="q-badge">Q.44</span>
+      <div class="q-prompt">다음 짝지어진 두 문장의 의미가 같지 않은 것은?</div>
+      <ul class="choices">
+        <li>
+          <span class="num">1</span>
+          <span class="pair top">If I am not sure, I won't use it.</span>
+          <span class="pair bottom">I won't use it since I'm not sure.</span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span class="pair top">She is very kind, so she has many friends.</span>
+          <span class="pair bottom">She has many friends because she is very kind.</span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span class="pair top">Mom will be worried unless you go home early.</span>
+          <span class="pair bottom">Go home early, or Mom will be worried.</span>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <span class="pair top">Do you know if he will come soon?</span>
+          <span class="pair bottom">Do you know whether he will come soon or not?</span>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <span class="pair top">I sent her a gift to celebrate her birthday.</span>
+          <span class="pair bottom">I sent her a gift so that I could celebrate her birthday.</span>
+        </li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        접속사는 겉모양이 달라도 <b>같은 의미</b>를 나타낼 수 있어요(unless=if...not, whether=if, so that=to부정사 목적). 하지만 <b>조건(if)</b>과 <b>이유(since/because)</b>는 서로 다른 의미라는 것도 함께 기억해두세요. 조건은 "그럴 수도 있다"는 가능성이고, 이유는 "이미 그렇다"는 사실이에요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <ul class="grp-list">
+            <li><b>① If I am not sure... / ...since I'm not sure.</b> — if(조건: 확실하지 않다면)와 since(이유: 확실하지 않기 때문에)는 뜻이 달라요. if는 아직 정해지지 않은 가능성, since는 이미 그런 상태라는 이유. <b>(의미 다름, 정답)</b></li>
+            <li><b>②</b> so(그래서)와 because(왜냐하면)는 원인·결과의 방향만 반대일 뿐 같은 인과관계 <b>(의미 같음)</b></li>
+            <li><b>③</b> unless(~하지 않으면)와 "명령문, or ~"(~해라, 안 하면 ~)는 같은 조건 관계 <b>(의미 같음)</b></li>
+            <li><b>④</b> 명사절의 if와 whether ~ or not은 같은 뜻(~인지 아닌지) <b>(의미 같음)</b></li>
+            <li><b>⑤</b> to부정사(~하기 위해)와 so that(~하기 위해서)은 둘 다 목적을 나타냄 <b>(의미 같음)</b></li>
+          </ul>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item">
+              <b class="sent">②번</b>
+              <div class="cmp">
+                <div class="cmp-line">She is very kind, so she has many friends.</div>
+                <div class="cmp-line">She has many friends because she is very kind.</div>
+              </div>
+              이 두 문장을 의심했다면, so와 because의 위치(원인·결과 순서)가 서로 반대로 되어 있어서 다른 의미라고 생각했을 수 있어요. 하지만 첫 문장은 "그녀는 매우 친절해서 친구가 많다"는 뜻이고, 둘째 문장도 "그녀는 매우 친절하기 때문에 친구가 많다"는 뜻이라 결국 같은 내용이에요. so는 "원인, so 결과" 순서로, because는 "결과 because 원인" 순서로 쓰이는 접속사라서 어순만 다를 뿐, 나타내는 인과관계와 최종 의미는 같아요.
+            </div>
+            <div class="why-item">
+              <b class="sent">⑤번</b>
+              <div class="cmp">
+                <div class="cmp-line">I sent her a gift to celebrate her birthday.</div>
+                <div class="cmp-line">I sent her a gift so that I could celebrate her birthday.</div>
+              </div>
+              이 두 문장을 의심했다면, 형태가 to부정사와 so that절로 서로 달라 보여서 다른 의미라고 생각했을 수 있어요. 하지만 첫 문장은 "나는 그녀의 생일을 축하하기 위해 그녀에게 선물을 보냈다"는 뜻이고, 둘째 문장도 "나는 그녀의 생일을 축하할 수 있도록 그녀에게 선물을 보냈다"는 뜻이라 결국 같은 내용이 돼요. to부정사의 부사적 용법(목적: ~하기 위해)과 so that절(~하기 위해서)은 형태만 다를 뿐 둘 다 "목적"을 나타내는 같은 뜻의 표현이에요.
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">①<span class="small">if(조건)와 since(이유)는 서로 다른 의미</span></div>
+      </details>
+    </div>
+
+    <h2 class="section-title">PLUS</h2>
+    <div class="section-sub">Ch.16 접속사</div>
+
+    <!-- ===== Q23 ===== -->
+    <div class="card">
+      <span class="q-badge">Q.23</span>
+      <div class="q-prompt">다음 짝지어진 두 문장의 의미가 서로 다른 것은?</div>
+      <ul class="choices">
+        <li>
+          <span class="num">1</span>
+          <span class="pair top">That the concert was canceled is sad.</span>
+          <span class="pair bottom">It is sad that the concert was canceled.</span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span class="pair top">Unless you set an alarm, you'll oversleep.</span>
+          <span class="pair bottom">If you don't set an alarm, you'll oversleep.</span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span class="pair top">Turn to the left, and you can see the bank.</span>
+          <span class="pair bottom">If you turn to the left, you can see the bank.</span>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <span class="pair top">Wear a warm coat, or you'll catch a cold.</span>
+          <span class="pair bottom">If you wear a warm coat, you'll catch a cold.</span>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <span class="pair top">She learned to drive so that she could travel anywhere.</span>
+          <span class="pair bottom">She learned to drive in order that she could travel anywhere.</span>
+        </li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        "명령문, <b>and</b> ~"는 "~해라, 그러면 ~"(긍정 조건), "명령문, <b>or</b> ~"는 "~해라, 안 그러면 ~"(부정 조건, 즉 if you don't~)라는 뜻이에요. and와 or 중 어느 쪽이 쓰였는지, 그리고 비교 문장의 if절이 긍정인지 부정인지 꼭 맞춰서 확인해보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <ul class="grp-list">
+            <li><b>①</b> That+S+V(주어 역할)와 It ~ that(가주어-진주어)은 같은 의미 <b>(의미 같음)</b></li>
+            <li><b>②</b> unless(~하지 않으면)와 if...not(~하지 않으면)은 같은 뜻 <b>(의미 같음)</b></li>
+            <li><b>③</b> "명령문, and ~"(~해라, 그러면 ~)는 "만약 ~한다면"이라는 긍정 조건과 같음 <b>(의미 같음)</b></li>
+            <li><b>④ Wear a warm coat, or you'll catch a cold.</b> — "명령문, or ~"는 "~해라, 안 그러면 ~"이므로 실제 의미는 "If you don't wear a warm coat, you'll catch a cold."(코트를 안 입으면 감기 걸릴 것)예요. 그런데 비교 문장은 "If you wear a warm coat, you'll catch a cold."(코트를 입으면 감기 걸릴 것)로 되어 있어서 조건이 반대예요. <b>(의미 다름, 정답)</b></li>
+            <li><b>⑤</b> so that과 in order that은 둘 다 "~하기 위해서"라는 목적 <b>(의미 같음)</b></li>
+          </ul>
+          <div class="ex"><div class="ko">④ 원래 의미: 따뜻한 코트를 입어라, 안 그러면 감기에 걸릴 것이다. (= 코트를 안 입으면 감기 걸림) / 비교 문장: 코트를 입으면 감기에 걸릴 것이다. (정반대 의미)</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item">
+              <b class="sent">②번</b>
+              <div class="cmp">
+                <div class="cmp-line">Unless you set an alarm, you'll oversleep.</div>
+                <div class="cmp-line">If you don't set an alarm, you'll oversleep.</div>
+              </div>
+              이 두 문장을 의심했다면, unless라는 단어 자체가 낯설어서 다른 의미일 거라 생각했을 수 있어요. 하지만 첫 문장은 "네가 알람을 맞추지 않으면 늦잠을 잘 것이다"는 뜻이고, 둘째 문장도 "네가 알람을 맞추지 않는다면 늦잠을 잘 것이다"는 뜻이라 결국 같은 내용이에요. unless는 정확히 "if...not"과 같은 뜻이라 두 문장의 의미는 완전히 같아요.
+            </div>
+            <div class="why-item">
+              <b class="sent">⑤번</b>
+              <div class="cmp">
+                <div class="cmp-line">She learned to drive so that she could travel anywhere.</div>
+                <div class="cmp-line">She learned to drive in order that she could travel anywhere.</div>
+              </div>
+              이 두 문장을 의심했다면, so that과 in order that처럼 단어 구성이 달라 보여서 다른 의미라고 생각했을 수 있어요. 하지만 두 문장 모두 "그녀는 어디든 여행할 수 있도록 운전을 배웠다"는 똑같은 뜻이에요. so that과 in order that은 형태만 다를 뿐, 둘 다 "~하기 위해서"라는 목적을 나타내는 동의어 접속사예요.
+            </div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">④<span class="small">"or"는 부정 조건인데 비교 문장은 긍정 조건 → 의미 반대</span></div>
+      </details>
+    </div>
+
+    <!-- ===== Q31 ===== -->
+    <div class="card">
+      <span class="q-badge">Q.31</span>
+      <div class="q-prompt">다음 밑줄 친 부분 중 어법상 틀린 것은?</div>
+      <ul class="choices">
+        <li><span class="num">1</span>I dropped the glass, <span class="ul">but</span> it didn't break.</li>
+        <li><span class="num">2</span>He puts honey, milk, <span class="ul">and</span> lemon in his tea.</li>
+        <li><span class="num">3</span>Would you like to play soccer <span class="ul">or</span> basketball?</li>
+        <li><span class="num">4</span>Peter lied to me, <span class="ul">but</span> I don't trust him anymore.</li>
+        <li><span class="num">5</span>The water was cold, <span class="ul">so</span> she didn't go swimming.</li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        <b>but</b>은 앞뒤 내용이 서로 반대·모순될 때, <b>so</b>는 앞이 원인이고 뒤가 자연스러운 결과일 때 써요. 앞 내용과 뒤 내용이 "반대되는 상황"인지 "당연히 이어지는 결과"인지 먼저 판단해보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <ul class="grp-list">
+            <li><b>①</b> "유리컵을 떨어뜨렸다"와 "깨지지 않았다"는 서로 반대(보통 깨질 거라 예상하는데 안 깨짐) → but 맞음 <b>(O)</b></li>
+            <li><b>②</b> 세 가지 이상을 나열할 땐 마지막 항목 앞에 콤마+and를 씀(A, B, and C) → 맞음 <b>(O)</b></li>
+            <li><b>③</b> 둘 중 하나를 고르는 질문 → or 맞음 <b>(O)</b></li>
+            <li><b>④ Peter lied to me, but I don't trust him anymore.</b> — "피터가 거짓말을 했다"(원인)와 "더 이상 그를 믿지 않는다"(결과)는 반대되는 상황이 아니라 자연스러운 인과관계예요. 거짓말 → 불신은 당연히 이어지는 결과라서 but(반대)이 아니라 so(그래서)가 와야 해요. <b>(X, 정답)</b></li>
+            <li><b>⑤</b> "물이 차가웠다"(원인)와 "수영하러 가지 않았다"(결과)는 자연스러운 인과관계 → so 맞음 <b>(O)</b></li>
+          </ul>
+          <div class="ex"><div class="ko">④ 원문 의미: 피터가 나에게 거짓말을 했다, 그래서(so) 나는 더 이상 그를 믿지 않는다.</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item"><b class="sent">②번 "He puts honey, milk, and lemon in his tea."</b>를 골랐다면, and 앞에 콤마가 붙어 있는 형태가 낯설어서 이 부분이 어법상 틀렸다고 생각했을 수 있어요. 하지만 honey, milk, and lemon처럼 세 개 이상을 나열할 때는 마지막 항목 앞에 콤마와 and를 함께 쓰는 게 정확한 형태예요.</div>
+            <div class="why-item"><b class="sent">③번 "Would you like to play soccer or basketball?"</b>을 골랐다면, or가 문장 뒤쪽에 붙는 위치가 어색하게 느껴졌을 수 있어요. 하지만 이건 "축구 또는 농구" 둘 중 하나를 고르는 질문이라, 선택을 나타내는 or를 쓰는 게 정확한 형태예요.</div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">④<span class="small">거짓말→불신은 인과관계라 but이 아니라 so</span></div>
+      </details>
+    </div>
+
+    <!-- ===== Q32 (PLUS) ===== -->
+    <div class="card">
+      <span class="q-badge">Q.32</span>
+      <div class="q-prompt">다음 주어진 문장과 의미가 같은 것은?</div>
+      <div class="given-box">
+        <span class="given-label">주어진 문장</span>
+        I couldn't finish my work as I was sleepy.
+      </div>
+      <ul class="choices">
+        <li><span class="num">1</span>I was sleepy, or I couldn't finish my work.</li>
+        <li><span class="num">2</span>I was sleepy, so I couldn't finish my work.</li>
+        <li><span class="num">3</span>I was sleepy, but I couldn't finish my work.</li>
+        <li><span class="num">4</span>I couldn't finish my work until I was sleepy.</li>
+        <li><span class="num">5</span>I couldn't finish my work as soon as I was sleepy.</li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        as는 여러 뜻이 있는 접속사예요. <b>"~할 때"(시간)</b>, <b>"~함에 따라"</b>, <b>"~때문에"(이유)</b>로 쓰일 수 있어요. 문장 전체 흐름(왜 일을 못 끝냈는지)을 보면 as가 어떤 뜻으로 쓰였는지 알 수 있어요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          주어진 문장의 as는 <span class="quote">이유(~해서)</span>를 나타내요 — "졸려서 일을 끝내지 못했다".
+          <ul class="grp-list">
+            <li><b>① or</b> — "선택"을 나타내는 접속사라 이유·결과 관계와 안 맞음</li>
+            <li><b>② I was sleepy, so I couldn't finish my work.</b> — 이유(졸렸다) → 결과(일을 못 끝냈다) 순서로 so를 쓴 정확한 표현 <b>(O)</b></li>
+            <li><b>③ but</b> — "역접(그러나)"을 나타내는데, 원문은 반대·모순 관계가 아니라 이유·결과 관계라 안 맞음</li>
+            <li><b>④ until</b> — "~할 때까지"라는 시간을 나타내서 의미가 완전히 다름</li>
+            <li><b>⑤ as soon as</b> — "~하자마자"라는 시간을 나타내서 의미가 다름</li>
+          </ul>
+          <div class="ex"><div class="ko">원문 해석: 나는 졸려서 일을 끝내지 못했다.</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item">주어진 문장 <b class="sent">"I couldn't finish my work as I was sleepy."</b>의 as는 "이유(~해서)"를 나타내요. 그런데 <b class="sent">③번 "I was sleepy, but I couldn't finish my work."</b>를 골랐다면, 두 문장을 자연스럽게 이어주는 접속사로 but을 떠올렸을 수 있어요. 하지만 as는 "역접(그러나)"이 아니라 "이유"를 나타내는 접속사라서, 이유→결과를 연결하는 so가 와야 "I couldn't finish my work as I was sleepy."와 같은 의미가 돼요.</div>
+            <div class="why-item"><b class="sent">④번 "I couldn't finish my work until I was sleepy."</b>를 골랐다면, until을 "I couldn't finish my work as I was sleepy."의 as와 형태나 위치가 비슷하다고 느껴서 골랐을 수 있어요. 하지만 until은 "~할 때까지"라는 시간을 나타내는 접속사라서, "이유"를 나타내는 as와는 뜻이 완전히 달라요.</div>
+            <div class="why-item"><b class="sent">①번 "I was sleepy, or I couldn't finish my work."</b>를 골랐다면, or로 두 사실을 단순히 나열할 수 있다고 생각했을 수 있어요. 하지만 or는 "선택"을 나타내는 접속사라서, "I couldn't finish my work as I was sleepy."가 나타내는 이유·결과 관계를 나타내기엔 맞지 않아요.</div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">②<span class="small">as = 이유(~해서) → so로 이유·결과 연결</span></div>
+      </details>
+    </div>
+
+    <h2 class="section-title">종합 Final Test</h2>
+    <div class="section-sub">Ch.17-1 &amp; Ch.17-2 기말고사</div>
+
+    <!-- ===== Ch17-1 Q33 ===== -->
+    <div class="card">
+      <span class="q-badge">Ch.17-1 · Q.33</span>
+      <div class="q-prompt">〈보기〉에서 알맞은 말을 골라 빈칸에 쓰시오.</div>
+      <div class="given-box">
+        <span class="given-label">주어진 문장</span>
+        Seven people tried the new restaurant. <span class="blank">　</span> enjoyed their meals, but <span class="blank">　</span> didn't.
+      </div>
+      <div class="subbox">
+        <div class="subitem">〈보기〉 it / another / one / some / the other / the others</div>
+      </div>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        전체 인원(일곱 명)이 정해져 있을 때, 그중 <b>일부</b>는 불특정 다수를 가리키는 말로, 그리고 <b>남은 사람 전부</b>는 정해진 나머지 전체를 가리키는 말로 나타내요. "몇 명인지 정해지지 않은 일부"와 "그 나머지 전부(한 명이든 여러 명이든 남은 사람 전체)"를 나타내는 표현이 각각 무엇일지 생각해보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 부정대명사 정리</div>
+            <ul class="grp-list">
+              <li><span class="tag">another</span> — 또 다른 하나 (같은 종류의 불특정한 하나 더)</li>
+              <li><span class="tag">the other</span> — (둘 중) 나머지 하나 (단수, 정해짐)</li>
+              <li><span class="tag">some ~ the others</span> — 일부는(불특정 다수) ~ 나머지 전부는(정해진 복수)</li>
+            </ul>
+          </div>
+          <div class="explain-block">
+            <div class="explain-h">② 적용</div>
+            일곱 명 중 "몇 명인지 정해지지 않은 일부"가 식사를 즐겼다는 뜻이므로 첫 빈칸엔 <span class="quote">some</span>. 그리고 그 나머지 사람들(정해진 복수 전체)이 즐기지 못했다는 뜻이므로 둘째 빈칸엔 <span class="quote">the others</span>.
+          </div>
+          <div class="ex"><div class="ko">해석: 일곱 명이 새 식당을 이용해봤다. 일부는 식사를 즐겼지만, 나머지는 그러지 못했다.</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item"><b class="sent">"some, the other"</b>라고 썼다면, 첫 빈칸(some)은 맞게 골랐지만 둘째 빈칸에 "the other"(단수, 둘 중 나머지 하나)를 썼을 수 있어요. 하지만 일곱 명 중 나머지 사람들을 가리켜야 하므로, 여러 명을 가리키는 복수형 "the others"가 와야 해요.</div>
+            <div class="why-item"><b class="sent">"another, the others"</b>라고 썼다면, 첫 빈칸에 "또 다른 하나"라는 뜻의 "another"를 썼을 수 있어요. 하지만 이 문장은 일곱 명 중 "정해지지 않은 일부"가 식사를 즐겼다는 뜻이 되어야 하므로, 불특정 다수를 가리키는 "some"이 와야 해요.</div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">① some 　② the others<span class="small">일부(불특정 다수) ~ 나머지 전부(정해진 복수)</span></div>
+      </details>
+    </div>
+
+    <!-- ===== Ch17-2 Q25 ===== -->
+    <div class="card">
+      <span class="q-badge">Ch.17-2 · Q.25</span>
+      <div class="q-prompt">다음 밑줄 친 부분 중 어법상 틀린 것을 고르시오.</div>
+      <ul class="choices">
+        <li><span class="num">1</span>Give up <span class="ul">smoking</span> for your health.</li>
+        <li><span class="num">2</span>Forget about work and try <span class="ul">to relax</span>.</li>
+        <li><span class="num">3</span>She began <span class="ul">learning</span> a new language.</li>
+        <li><span class="num">4</span>Do you remember <span class="ul">to meet</span> him last year?</li>
+        <li><span class="num">5</span>Don't forget <span class="ul">to lock</span> the door when you leave.</li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        remember와 forget은 뒤에 <b>동명사</b>가 오면 "(과거에) ~한 것을 기억하다/잊다", <b>to부정사</b>가 오면 "(앞으로) ~할 것을 기억하다/잊지 말다"라는 뜻이 돼요. 문장에 있는 시간 표현(예: last year)이 과거 일을 말하는 건지, 앞으로 할 일을 말하는 건지 확인해보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <ul class="grp-list">
+            <li><b>①</b> give up은 동명사를 목적어로 취하는 동사 → smoking 맞음 <b>(O)</b></li>
+            <li><b>②</b> try to는 "~하려고 노력하다" (try -ing는 "시험삼아 해보다"로 뜻이 다름) → to relax 맞음 <b>(O)</b></li>
+            <li><b>③</b> begin은 동명사·to부정사 둘 다 가능하고 의미 차이 없음 → learning 맞음 <b>(O)</b></li>
+            <li><b>④ Do you remember to meet him last year?</b> — "last year"는 이미 지나간 과거 시점이에요. 그런데 to meet(to부정사)은 "(앞으로) 만날 것을 기억하다"라는 미래·예정의 뜻이라, 과거 시점(last year)과 맞지 않아요. "작년에 그를 만난 것을 기억해?"라는 의미가 되려면 remember 뒤에 동명사(meeting)가 와야 해요. <b>(X, 정답)</b></li>
+            <li><b>⑤</b> forget to는 "(앞으로) ~할 것을 잊다" → 나갈 때(when you leave) 문 잠글 것을 잊지 말라는 미래·예정 의미라 to lock 맞음 <b>(O)</b></li>
+          </ul>
+          <div class="ex"><div class="ko">④ 올바른 문장: Do you remember meeting him last year? (작년에 그를 만난 것을 기억하니?)</div></div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item"><b class="sent">②번 "Forget about work and try to relax."</b>를 골랐다면, try 뒤에 to relax가 오는 형태가 낯설게 느껴졌을 수 있어요. 하지만 try to는 "~하려고 노력하다"라는 뜻이라, "휴식을 취하려고 노력해"라는 의미로 try to relax가 정확한 형태예요. (try relaxing이라고 하면 "시험삼아 쉬어보다"라는 다른 뜻이 돼요.)</div>
+            <div class="why-item"><b class="sent">①번 "Give up smoking for your health."</b>를 골랐다면, give up 뒤에 동명사(smoking)가 오는 게 어색하게 느껴졌을 수 있어요. 하지만 give up은 대표적으로 동명사만을 목적어로 취하는 동사라서 smoking이 정확한 형태예요.</div>
+            <div class="why-item"><b class="sent">⑤번 "Don't forget to lock the door when you leave."</b>를 골랐다면, forget 뒤에 to lock이 오는 걸 의심했을 수 있어요. 하지만 forget to는 "(앞으로) ~할 것을 잊다"라는 뜻이라, "나갈 때 문 잠그는 걸 잊지 마"처럼 아직 하지 않은 미래의 일에 쓰는 to lock이 정확한 형태예요.</div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">④<span class="small">last year(과거) → remember 뒤에는 동명사(meeting)가 와야 함</span></div>
+      </details>
+    </div>
+
+    <!-- ===== Ch17-2 Q32 ===== -->
+    <div class="card">
+      <span class="q-badge">Ch.17-2 · Q.32</span>
+      <div class="q-prompt">다음 밑줄 친 부분 중 생략할 수 없는 것은?</div>
+      <ul class="choices">
+        <li><span class="num">1</span>This is the house <span class="ul">that</span> I grew up in.</li>
+        <li><span class="num">2</span>She's the judge <span class="ul">whom</span> we respect the most.</li>
+        <li><span class="num">3</span>He is the actor <span class="ul">who</span> plays the main character.</li>
+        <li><span class="num">4</span>Look at the girl <span class="ul">who is</span> reading on the grass.</li>
+        <li><span class="num">5</span>The apples <span class="ul">that are</span> in the basket are fresh.</li>
+      </ul>
+      <div class="hint">
+        <span class="hint-label">💡 개념 힌트</span>
+        관계대명사가 <b>목적격</b>이면 생략할 수 있어요. <b>주격 관계대명사</b>는 원래 혼자서는 생략할 수 없지만, <b>"주격 관계대명사+be동사"</b>가 붙어 있는 형태라면 그 둘을 통째로 생략할 수 있어요. 밑줄 친 부분 뒤에 be동사가 있는지, 아니면 일반동사가 바로 오는지 확인해보세요.
+      </div>
+      <details>
+        <summary>상세 해설 <span class="chev">▼</span></summary>
+        <div class="body">
+          <div class="explain-block">
+            <div class="explain-h">① 관계대명사 생략 규칙</div>
+            <ul class="grp-list">
+              <li><span class="tag">목적격 관계대명사</span> — 생략 가능 (예: that, whom이 뒤 동사의 목적어 역할)</li>
+              <li><span class="tag">주격 관계대명사 + be동사</span> — 그 둘을 통째로 생략 가능 (분사구문처럼 바뀜)</li>
+              <li><span class="tag">주격 관계대명사 단독</span> — 생략 불가 (뒤에 바로 일반동사가 오는 경우)</li>
+            </ul>
+          </div>
+          <div class="explain-block">
+            <div class="explain-h">② 적용</div>
+            <ul class="grp-list">
+              <li><b>①</b> that는 전치사 in의 목적어 역할(목적격) → 생략 가능</li>
+              <li><b>②</b> whom은 respect의 목적어 역할(목적격) → 생략 가능</li>
+              <li><b>③ who plays the main character</b> — who는 plays의 주어 역할(주격)인데, 뒤에 be동사 없이 바로 일반동사(plays)가 와요. 주격 관계대명사 단독이라 생략 불가. <b>(정답)</b></li>
+              <li><b>④ who is reading</b> — "주격 관계대명사(who)+be동사(is)" 형태라 통째로 생략 가능 (Look at the girl reading on the grass.)</li>
+              <li><b>⑤ that are in the basket</b> — "주격 관계대명사(that)+be동사(are)" 형태라 통째로 생략 가능 (The apples in the basket are fresh.)</li>
+            </ul>
+          </div>
+          <div class="why-box">
+            <div class="why-title">🔍 오답을 고른 이유 짚어보기</div>
+            <div class="why-item"><b class="sent">④번 "Look at the girl who is reading on the grass."</b>에서 who is를 생략할 수 없다고 생각했을 수 있어요. 하지만 이건 "주격 관계대명사(who)+be동사(is)"가 붙어 있는 형태라서, 이 둘을 통째로 생략하면 "Look at the girl reading on the grass."처럼 자연스럽게 바뀌는 생략 가능한 경우예요.</div>
+            <div class="why-item"><b class="sent">⑤번 "The apples that are in the basket are fresh."</b>에서 that are도 생략할 수 없다고 생각했을 수 있어요. 이것도 마찬가지로 "주격 관계대명사(that)+be동사(are)" 형태라서, 통째로 생략해 "The apples in the basket are fresh."로 바꿀 수 있는 생략 가능한 경우예요.</div>
+          </div>
+        </div>
+      </details>
+      <details class="answer-reveal">
+        <summary>답 확인 <span class="chev">▼</span></summary>
+        <div class="body">③<span class="small">주격 관계대명사 단독(뒤에 일반동사) → 생략 불가</span></div>
+      </details>
+    </div>
+
+  </div>
+
+</body>
+</html>
